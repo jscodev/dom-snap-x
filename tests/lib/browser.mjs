@@ -194,7 +194,9 @@ export const launchBrowser = async ({ width = 800, height = 600, initialUrl = 'a
     try { child.kill('SIGKILL') } catch (_) {}
     if (child.pid) await Promise.race([exited, delay(1000)])
     if (exitHandler) exitHandler()
-    fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 })
+    // The temporary profile directory is disposable; on Windows Chrome helper processes can hold it briefly after exit,
+    // so a failed removal must not turn a passing suite into a teardown failure
+    try { fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }) } catch (_) {}
   }
 
   let client = null

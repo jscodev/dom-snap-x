@@ -1958,6 +1958,16 @@ const normalizeHideSelectors = (hideSelectors: string | string[] | null | undefi
   return arr.filter(Boolean).join(',')
 }
 
+// querySelectorAll accepts some unclosed attribute selectors (e.g. "[broken") in current engines without throwing,
+// so syntax validity is checked with a stylesheet rule parser instead
+const assertHideSelectorsValid = (selectors: string): void => {
+  try {
+    new CSSStyleSheet().insertRule(`${selectors}{}`, 0)
+  } catch (_) {
+    throw new Error(`Dom Snap X: invalid hideSelectors selector "${selectors}", please check the syntax`)
+  }
+}
+
 const parseCssMatrix2d = (tf: string): number[] | null => {
   const m = /^matrix\(([^)]+)\)$/.exec(tf)
   if (!m) return null
@@ -2303,7 +2313,8 @@ const rasterizeDoc = async (ctx: Ctx, opts: RasterizeOpts = {}): Promise<RawOutp
   await yieldToMain()
 
   if (hideSel) {
-    // A bad selector makes the browser throw a low-level SyntaxError with no pointer for the caller; replace it with a message that locates the problem directly
+    // A bad selector would otherwise throw a low-level SyntaxError or be silently accepted depending on the engine; report it with the selector text
+    assertHideSelectorsValid(hideSel)
     let hidden = null
     try {
       hidden = renderRoot.querySelectorAll(hideSel)
