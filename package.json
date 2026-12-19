@@ -43,7 +43,7 @@
   "scripts": {
     "build:types": "tsc -p tsconfig.json",
     "build": "npm run build:types && vite build",
-    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/suites/",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"tests/suites/*.test.js\"",
     "prerelease": "npm test",
     "release": "npm run build && npm publish",
     "tag": "node scripts/tag.mjs"
