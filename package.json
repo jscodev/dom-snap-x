@@ -1,0 +1,55 @@
+{
+  "name": "dom-snap-x",
+  "version": "1.0.5",
+  "title": "Dom Snap X",
+  "description": "Out-of-the-box web screenshot library: pixel-perfect page reproduction with maps, charts and other complex content fully supported",
+  "license": "MIT",
+  "author": "jscodev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jscodev/dom-snap-x.git"
+  },
+  "homepage": "https://github.com/jscodev/dom-snap-x#readme",
+  "bugs": {
+    "url": "https://github.com/jscodev/dom-snap-x/issues"
+  },
+  "type": "module",
+  "main": "./lib/dom-snap-x.umd.cjs",
+  "module": "./lib/dom-snap-x.js",
+  "types": "./lib/dom-snap-x.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/dom-snap-x.d.ts",
+      "import": "./lib/dom-snap-x.js",
+      "require": "./lib/dom-snap-x.umd.cjs",
+      "default": "./lib/dom-snap-x.js"
+    }
+  },
+  "files": [
+    "lib",
+    "src",
+    "README.md",
+    "README.zh-CN.md"
+  ],
+  "keywords": [
+    "screenshot",
+    "snapshot",
+    "capture",
+    "canvas"
+  ],
+  "maintainers": [
+    "jscodev"
+  ],
+  "scripts": {
+    "build:types": "tsc -p tsconfig.json",
+    "build": "npm run build:types && vite build",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/suites/",
+    "prerelease": "npm test",
+    "release": "npm run build && npm publish",
+    "tag": "node scripts/tag.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vite": "^8.4.0"
+  }
+}

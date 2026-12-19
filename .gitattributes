@@ -1,0 +1,3 @@
+# Unify on LF: all text files are detected automatically by NUL and binaries are unaffected
+# Removes the repeated "LF will be replaced by CRLF" warnings caused by core.autocrlf on Windows
+* text=auto eol=lf

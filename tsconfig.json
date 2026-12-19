@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "es2018",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["dom", "dom.iterable", "es2020"],
+    "strict": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    // Declarations land right next to the source (src/index.d.ts), so vite can emit them verbatim as lib/dom-snap-x.d.ts.
+    // When outDir is the same directory as the source, exclude must be written explicitly: otherwise tsc automatically excludes outDir from include and reports "no input files";
+    // the generated .d.ts must also be kept out of the inputs (it is an output, yet would otherwise be type-checked as source again)
+    "rootDir": "src",
+    "outDir": "src",
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "src/**/*.d.ts"]
+}
