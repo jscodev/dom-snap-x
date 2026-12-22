@@ -356,6 +356,8 @@ Treat warnings as "the shot is usable, but part of it is degraded".
 
 This README is the complete manual — installation, API reference, options, errors and boundaries are all covered in this document. A Chinese translation is available at [README.zh-CN.md](./README.zh-CN.md) and ships with the npm package.
 
+- [Changelog](./CHANGELOG.md) — release notes for each version.
+
 ## License
 
 MIT
